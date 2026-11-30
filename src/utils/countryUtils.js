@@ -1,6 +1,7 @@
 import { getCountriesForCurrency } from "currency-country";
+import { parsePhoneNumberFromString } from "libphonenumber-js";
 
-const currencyCountryNames = new Intl.DisplayNames(["en"], { type: "region" });
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 const representativeCountryByCurrency = { EUR: "DE" };
 
 export function getCountryNameFromCurrency(currency) {
@@ -11,5 +12,16 @@ export function getCountryNameFromCurrency(currency) {
         ? countryCodeFromCurrency
         : representativeCountryByCurrency[currencyCode] || countryCodes[0];
 
-    return countryCode ? currencyCountryNames.of(countryCode) || countryCode : "";
+    return countryCode ? regionNames.of(countryCode) || countryCode : "";
+}
+
+export function getCountryNameFromPhoneNumber(phoneNumber) {
+    const normalizedPhoneNumber =
+        typeof phoneNumber === "string" ? phoneNumber.trim() : "";
+    if (!normalizedPhoneNumber.startsWith("+")) {
+        return "";
+    }
+
+    const countryCode = parsePhoneNumberFromString(normalizedPhoneNumber)?.country;
+    return countryCode ? regionNames.of(countryCode) || countryCode : "";
 }

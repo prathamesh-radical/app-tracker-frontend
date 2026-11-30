@@ -18,7 +18,10 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import DetailModal from "./DetailModal";
-import { getCountryNameFromCurrency } from "../utils/countryUtils";
+import {
+    getCountryNameFromCurrency,
+    getCountryNameFromPhoneNumber,
+} from "../utils/countryUtils";
 
 const chipSx = {
     email: {
@@ -209,8 +212,12 @@ export default function AppDataTable({
                                 const contactNo = item?.contact || item.phone_number || item?.phone_number || item?.phone_no || "-";
                                 const totalLength = item.entries || customersData?.length || 0;
                                 const createdAt = item?.created_at || item?.date || "-";
-                                const countryName = item?.country || item?.country_name ||
-                                    getCountryNameFromCurrency(item?.currency) || "-";
+                                const countryName = packageName === "com.peccular.mechanic"
+                                    ? item?.country?.trim() || item?.country_name?.trim() ||
+                                        getCountryNameFromPhoneNumber(contactNo) ||
+                                        getCountryNameFromCurrency(item?.currency) || "-"
+                                    : item?.country || item?.country_name ||
+                                        getCountryNameFromCurrency(item?.currency) || "-";
 
                                 const isUrl = (
                                     !profileUrl || profileUrl === '' || profileUrl === null || profileUrl === 'Null' || profileUrl === undefined
