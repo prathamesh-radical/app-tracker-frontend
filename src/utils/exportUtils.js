@@ -1,5 +1,9 @@
 import * as XLSX from 'xlsx';
 import { jsPDF } from 'jspdf';
+import { getCountryNameFromCurrency } from './countryUtils';
+
+const getCountry = (item) =>
+    item.country || item.country_name || getCountryNameFromCurrency(item.currency) || '-';
 
 export const exportToExcel = (data, servicesData, packageName, appName) => {
     if (!data || data.length === 0) {
@@ -10,10 +14,12 @@ export const exportToExcel = (data, servicesData, packageName, appName) => {
     try {
         const exportData = data.map((item, index) => ({
             '#': index + 1,
-            'Shop Name': item.shop_name || '-',
-            'Email': item.email || '-',
-            'Contact No.': item.contact || item.phone_number || item.phone_no || '-',
-            'Country': item.country || item.country_name || '-',
+            'SHOPNAME': item.shop_name || item?.shopName || '-',
+            'FIRSTNAME': item.first_name || item?.firstName || '-',
+            'LASTNAME': item.last_name || item?.lastName || '-',
+            'EMAIL': item.email || item?.email || '-',
+            'WHATSAPP': item.contact || item.phone_number || item.phone_no || item?.phone || '-',
+            'COUNTRY': getCountry(item),
         }));
 
         const worksheet = XLSX.utils.json_to_sheet(exportData);
@@ -39,9 +45,11 @@ const setColumnWidths = (worksheet) => {
     const colWidths = [
         { wch: 6 },
         { wch: 20 },
-        { wch: 25 },
-        { wch: 15 },
-        { wch: 15 },
+        { wch: 18 },
+        { wch: 18 },
+        { wch: 30 },
+        { wch: 20 },
+        { wch: 18 },
     ];
 
     worksheet['!cols'] = colWidths;
@@ -98,10 +106,12 @@ export const exportToCSV = (data, servicesData, packageName, appName) => {
     try {
         const exportData = data.map((item, index) => ({
             '#': index + 1,
-            'Shop Name': item.shop_name || '-',
-            'Email': item.email || '-',
-            'Contact No.': item.contact || item.phone_number || item.phone_no || '-',
-            'Country': item.country || item.country_name || '-',
+            'SHOPNAME': item.shop_name || item?.shopName || '-',
+            'FIRSTNAME': item.first_name || item?.firstName || '-',
+            'LASTNAME': item.last_name || item?.lastName || '-',
+            'EMAIL': item.email || item?.email || '-',
+            'WHATSAPP': item.contact || item.phone_number || item.phone_no || item?.phone || '-',
+            'COUNTRY': getCountry(item),
         }));
 
         const worksheet = XLSX.utils.json_to_sheet(exportData);
@@ -134,7 +144,7 @@ export const exportToPDF = (data, servicesData, packageName, appName) => {
         const rowHeight = 8;
         const headerHeight = 10;
 
-        const colWidths = [12, 50, 50, 35, 30];
+        const colWidths = [9, 32, 25, 25, 43, 32, 28];
 
         const drawHeader = (startY) => {
             doc.setFillColor(30, 41, 59);
@@ -142,7 +152,7 @@ export const exportToPDF = (data, servicesData, packageName, appName) => {
             doc.setFontSize(9);
             doc.setFont(undefined, 'bold');
 
-            const headers = ['#', 'Shop Name', 'Email', 'Contact No.', 'Country'];
+            const headers = ['#', 'SHOPNAME', 'FIRSTNAME', 'LASTNAME', 'EMAIL', 'WHATSAPP', 'COUNTRY'];
             let xPos = margin;
 
             headers.forEach((header, idx) => {
@@ -211,10 +221,12 @@ export const exportToPDF = (data, servicesData, packageName, appName) => {
 
             const rowData = [
                 String(index + 1),
-                (item.shop_name || '-').substring(0, 20),
-                (item.email || '-').substring(0, 26),
-                (item.contact || item.phone_number || item.phone_no || '-').substring(0, 18),
-                (item.country || item.country_name || '-').substring(0, 12),
+                (item.shop_name || item?.shopName || '-').substring(0, 20),
+                (item.first_name || item?.firstName || '-').substring(0, 15),
+                (item.last_name || item?.lastName || '-').substring(0, 15),
+                (item.email || item?.email || '-').substring(0, 26),
+                (item.contact || item.phone_number || item.phone_no || item?.phone || '-').substring(0, 18),
+                getCountry(item).substring(0, 12),
             ];
 
             xPos = margin;

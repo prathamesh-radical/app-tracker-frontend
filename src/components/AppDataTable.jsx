@@ -15,24 +15,10 @@ import {
     getCombinedInitials,
     getInitials,
 } from "../utils/constant";
-import { getCountriesForCurrency } from "currency-country";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import DetailModal from "./DetailModal";
-
-const currencyCountryNames = new Intl.DisplayNames(["en"], { type: "region" });
-const representativeCountryByCurrency = { EUR: "DE" };
-
-function getCountryNameFromCurrency(currency) {
-    const currencyCode = typeof currency === "string" ? currency.trim().toUpperCase() : "";
-    const countryCodes = getCountriesForCurrency(currencyCode);
-    const countryCodeFromCurrency = currencyCode.slice(0, 2);
-    const countryCode = countryCodes.includes(countryCodeFromCurrency)
-        ? countryCodeFromCurrency
-        : representativeCountryByCurrency[currencyCode] || countryCodes[0];
-
-    return countryCode ? currencyCountryNames.of(countryCode) || countryCode : "";
-}
+import { getCountryNameFromCurrency } from "../utils/countryUtils";
 
 const chipSx = {
     email: {
