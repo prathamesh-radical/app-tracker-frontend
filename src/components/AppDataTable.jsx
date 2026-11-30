@@ -21,6 +21,7 @@ import DetailModal from "./DetailModal";
 import {
     getCountryNameFromCurrency,
     getCountryNameFromPhoneNumber,
+    getCurrencyCodeFromCountry,
 } from "../utils/countryUtils";
 
 const chipSx = {
@@ -218,6 +219,9 @@ export default function AppDataTable({
                                         getCountryNameFromCurrency(item?.currency) || "-"
                                     : item?.country || item?.country_name ||
                                         getCountryNameFromCurrency(item?.currency) || "-";
+                                const currency = packageName === "com.peccular.mechanic"
+                                    ? getCurrencyCodeFromCountry(countryName) || item?.currency || "-"
+                                    : item?.currency || "-";
 
                                 const isUrl = (
                                     !profileUrl || profileUrl === '' || profileUrl === null || profileUrl === 'Null' || profileUrl === undefined
@@ -334,7 +338,7 @@ export default function AppDataTable({
                                             <TableCell sx={defaultTableSx.bodyCellSx}>{contactNo}</TableCell>
                                         )}
                                         {!hideUsersCurrency && (
-                                            <TableCell sx={defaultTableSx.bodyCellSx}>{item.currency ? item.currency : '-'}</TableCell>
+                                            <TableCell sx={defaultTableSx.bodyCellSx}>{currency}</TableCell>
                                         )}
                                         {packageName != "com.radicalapp.mechanic" && (
                                             <TableCell sx={defaultTableSx.bodyCellSx}>{countryName}</TableCell>

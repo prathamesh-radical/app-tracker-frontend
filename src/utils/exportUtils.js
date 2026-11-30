@@ -1,9 +1,8 @@
 import * as XLSX from 'xlsx';
 import { jsPDF } from 'jspdf';
-import { getCountryNameFromCurrency } from './countryUtils';
+import { getCountryNameFromPhoneNumber } from './countryUtils';
 
-const getCountry = (item) =>
-    item.country || item.country_name || getCountryNameFromCurrency(item.currency) || '-';
+const getCountry = (item) => getCountryNameFromPhoneNumber(item.contact || item.phone_number || item.phone_no || item?.phone) || '-';
 
 export const exportToExcel = (data, servicesData, packageName, appName) => {
     if (!data || data.length === 0) {
